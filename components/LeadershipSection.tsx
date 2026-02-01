@@ -47,7 +47,7 @@ const leaders = [
     name: "Dr. Alexander Kolker",
     role: "Climate Finance Mentor, Full Bright",
     credentials: "Full Bright",
-    bio: "Dr. Alex Kolker is a climate science expert with a global perspective, focusing on the environmental and economic impacts of climate change. He has worked across the Gulf of Mexico, North Africa, and the Middle East, studying the intersection of environmental risk, infrastructure vulnerability, and climate resilience. His research informs evidence-based policy, climate adaptation planning, and resilience finance, particularly in regions facing sea level rise. A NATO Fellow and former Fulbright Scholar, Dr. Kolker’s work has been featured in major international media and award-winning documentaries. He brings a data-driven, interdisciplinary approach to advancing sustainable development and climate-aligned investment strategies.",
+    bio: "Dr. Alex Kolker is a climate science expert with a global perspective, focusing on the environmental and economic impacts of climate change. He has worked across the Gulf of Mexico, North Africa, and the Middle East, studying the intersection of environmental risk, infrastructure vulnerability, and climate resilience. His research informs evidence-based policy, climate adaptation planning, and resilience finance, particularly in regions facing sea level rise. A NATO Fellow and former Fulbright Scholar, Dr. Kolker's work has been featured in major international media and award-winning documentaries. He brings a data-driven, interdisciplinary approach to advancing sustainable development and climate-aligned investment strategies.",
     image: "/assets/alexander_kolker_risk_inn.avif",
     email: "alexander@riskinn.com",
     linkedin: "#",
@@ -67,7 +67,7 @@ const leaders = [
     name: "Umar Siddique",
     role: "Recruitment Head, Risk Inn",
 
-    bio: "Umar Siddique is the Global Recruitment Head at Risk Inn, bringing a wealth of experience across diverse business verticals. Known for his strategic insight and dedication, he consistently elevates recruitment standards and drives impactful hiring solutions. With a strong focus on excellence, Umar is committed to aligning top talent with the organization’s vision and growth, ensuring Risk Inn remains at the forefront of industry leadership.",
+    bio: "Umar Siddique is the Global Recruitment Head at Risk Inn, bringing a wealth of experience across diverse business verticals. Known for his strategic insight and dedication, he consistently elevates recruitment standards and drives impactful hiring solutions. With a strong focus on excellence, Umar is committed to aligning top talent with the organization's vision and growth, ensuring Risk Inn remains at the forefront of industry leadership.",
     image: "/assets/umar_risk_inn.avif",
     email: "rigved@riskinn.com",
     linkedin: "#",
@@ -87,7 +87,7 @@ const leaders = [
     name: "Karan Aggarwal",
     role: "Risk Modeling Mentor, Risk Management Upskilling Award Winner",
 
-    bio: "Karan Aggarwal is one of India’s leading trainers in Financial Modelling, Risk Modelling, Data Analytics, Actuarial Science. He has spearheaded several solution accelerators and prototypes in Risk and Analytics space. Karan has also authored a number of papers on Basel Modelling, IFRS 9 Modelling, Stress Testing & Machine Learning. He is widely regarded for his problem solving, thought leadership and intrapreneurship skills. His analytical mindset, solid fundamentals & the thirst to keep learning set him apart as a true authority in this field. Karan has also been awarded the Young Indian Entrepreneur Award by the Confederation Of Indian Industries in the year 2017.",
+    bio: "Karan Aggarwal is one of India's leading trainers in Financial Modelling, Risk Modelling, Data Analytics, Actuarial Science. He has spearheaded several solution accelerators and prototypes in Risk and Analytics space. Karan has also authored a number of papers on Basel Modelling, IFRS 9 Modelling, Stress Testing & Machine Learning. He is widely regarded for his problem solving, thought leadership and intrapreneurship skills. His analytical mindset, solid fundamentals & the thirst to keep learning set him apart as a true authority in this field. Karan has also been awarded the Young Indian Entrepreneur Award by the Confederation Of Indian Industries in the year 2017.",
     image: "/assets/karan_agg.jpeg",
     email: "rigved@riskinn.com",
     linkedin: "#",
@@ -226,43 +226,45 @@ export default function LeadershipSection() {
         open={!!selectedLeader}
         onOpenChange={() => setSelectedLeader(null)}
       >
-        <DialogContent className="max-w-4xl p-0 overflow-hidden rounded-2xl bg-white shadow-2xl">
+        <DialogContent className="max-w-[95vw] sm:max-w-[90vw] md:max-w-3xl lg:max-w-4xl p-0 overflow-hidden rounded-xl sm:rounded-2xl bg-white shadow-2xl max-h-[95vh] sm:max-h-[90vh] flex flex-col">
           <DialogTitle className="sr-only">
             {selectedLeader
               ? `${selectedLeader.name} Profile`
               : "Leadership Profile"}
           </DialogTitle>
+
           {/* Close Button */}
           <button
             onClick={() => setSelectedLeader(null)}
-            className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-gray-200 hover:bg-gray-300 flex items-center justify-center transition"
+            className="absolute top-2 right-2 sm:top-3 sm:right-3 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/95 hover:bg-white border border-gray-200 shadow-lg flex items-center justify-center transition-all hover:scale-105"
+            aria-label="Close profile"
           >
-            <X className="w-5 h-5 text-gray-700" />
+            <X className="w-5 h-5 sm:w-6 sm:h-6 text-gray-800" />
           </button>
 
           {selectedLeader && (
-            <div className="flex flex-col md:flex-row">
+            <div className="flex flex-col md:flex-row overflow-y-auto">
               {/* LEFT: Image */}
-              <div className="md:w-2/5 relative bg-gray-100">
-                <div className="h-full w-full aspect-[3/4] md:aspect-auto">
+              <div className="md:w-2/5 relative bg-gray-100 flex-shrink-0">
+                <div className="w-full h-64 sm:h-80 md:h-full md:min-h-[500px]">
                   <img
                     src={selectedLeader.image}
                     alt={selectedLeader.name}
-                    className="h-full w-full object-cover"
+                    className="w-full h-full object-cover"
                   />
                 </div>
               </div>
 
               {/* RIGHT: Content */}
-              <div className="md:w-3/5 p-8 md:p-12 flex flex-col">
+              <div className="md:w-3/5 p-5 sm:p-6 md:p-8 lg:p-10 flex flex-col overflow-y-auto">
                 {/* Name */}
-                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-2 pr-8">
                   {selectedLeader.name}
                 </h2>
 
                 {/* Role & Social Icons */}
-                <div className="flex flex-wrap items-center gap-3 mb-6">
-                  <span className="text-teal-600 font-semibold text-base">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-4 sm:mb-5">
+                  <span className="text-teal-600 font-semibold text-sm sm:text-base">
                     {selectedLeader.role}
                   </span>
 
@@ -299,7 +301,7 @@ export default function LeadershipSection() {
                 </div>
 
                 {/* Bio */}
-                <p className="text-gray-700 leading-relaxed text-base">
+                <p className="text-gray-700 leading-relaxed text-sm sm:text-base">
                   {selectedLeader.bio}
                 </p>
               </div>
